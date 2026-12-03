@@ -10,13 +10,20 @@
   <canvas id="matrix"></canvas>
 
   <div class="overlay">
-    <div id="content">
-      <h1>Access Terminal</h1>
-      <p>Enter sequence to begin simulation.</p>
-      <button id="startBtn">Start</button>
-    </div>
+    <div id="header"><span id="status"></span><span id="codebar">VAULT CODE: _ _ _ _</span></div>
+    <div id="screen"></div>
+    <div id="prompt" hidden><span id="label"></span><span class="gt"> &gt; </span><span id="typed"></span><span class="cursor">_</span></div>
+    <input id="input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" />
   </div>
 
-  <script src="script.js"></script>
+  <!-- Order matters: later files use things from earlier files -->
+  <script src="js/config.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/level1-fibonacci.js"></script>
+  <script src="js/level2-caesar.js"></script>
+  <script src="js/level3-firewall.js"></script>
+  <script src="js/level4-logs.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
