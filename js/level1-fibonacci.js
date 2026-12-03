@@ -15,7 +15,11 @@ const level1 = {
     await type("Watch closely...");
     await sleep(1200);
 
-    const stream = [...CONFIG.fibShown, "??"];
+    const stream = [];
+    for (let i = 0; i < CONFIG.fibShown.length; i++) {
+      stream.push(CONFIG.fibShown[i]);
+    }
+    stream.push("??");
     for (const number of stream) {
       clear();
       line(String(number), "number");

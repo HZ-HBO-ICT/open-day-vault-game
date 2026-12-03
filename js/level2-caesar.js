@@ -3,7 +3,11 @@
 
 const SHIFT = FIB_ANSWER % 26;
 const DIGIT_WORDS = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"];
-const ALPHABET = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const ALPHABET = [];
+for (let i = 0; i < LETTERS.length; i++) {
+  ALPHABET.push(LETTERS[i]);
+}
 
 /**
  * Moves every capital letter a number of places in the alphabet. Z wraps around to A.

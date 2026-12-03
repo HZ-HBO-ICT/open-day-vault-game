@@ -18,7 +18,11 @@ async function intro() {
 async function finale() {
   setHints(["Enter the code on the vault keypad!"]);
   await type("VAULT CODE CRACKED", "title");
-  line([...CONFIG.code].join(" "), "number static");
+  const digits = [];
+  for (let i = 0; i < CONFIG.code.length; i++) {
+    digits.push(CONFIG.code[i]);
+  }
+  line(digits.join(" "), "number static");
   await type("Enter it on the vault keypad!", "ok");
   line("");
   line("Patterns, codes, smart searching and spotting hackers:", "dim");

@@ -60,8 +60,11 @@ const revealed = [false, false, false, false];
 
 /** Shows the vault code at the top right, with _ for digits that are still hidden. */
 function renderCode() {
-  const digits = [...CONFIG.code].map((digit, i) => (revealed[i] ? digit : "_")).join(" ");
-  codebar.textContent = `VAULT CODE: ${digits}`;
+  const digits = [];
+  for (let i = 0; i < CONFIG.code.length; i++) {
+    digits.push(revealed[i] ? CONFIG.code[i] : "_");
+  }
+  codebar.textContent = `VAULT CODE: ${digits.join(" ")}`;
 }
 
 /**
