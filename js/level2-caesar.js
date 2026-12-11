@@ -1,8 +1,7 @@
 // Level 2: a message encrypted with a Caesar cipher, using the key from level 1.
-// The decoded message gives the second digit and the command OVERRIDE.
+// The decoded message gives the command OVERRIDE, which unlocks the second digit.
 
 const SHIFT = FIB_ANSWER % 26;
-const DIGIT_WORDS = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"];
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const ALPHABET = [];
 for (let i = 0; i < LETTERS.length; i++) {
@@ -35,7 +34,7 @@ const level2 = {
 
   /** Shows the secret message and waits for the command that is hidden in it. */
   async play() {
-    const message = `THE SECOND DIGIT IS ${DIGIT_WORDS[CONFIG.code[1]]}. TO GET INTO THE NETWORK, TYPE OVERRIDE`;
+    const message = "TO GET INTO THE NETWORK, TYPE OVERRIDE";
 
     await type(level2.title, "title");
     await type("We intercepted this:");
@@ -48,7 +47,7 @@ const level2 = {
       const answer = (await ask("COMMAND")).toUpperCase();
       if (answer === "OVERRIDE") break;
       denied();
-      if (answer.includes("DIGIT") || answer.includes("NETWORK")) {
+      if (answer.includes("NETWORK")) {
         await type("Nice decoding! Now do what it says.", "hint");
       } else {
         await type("UNKNOWN COMMAND.", "error");
