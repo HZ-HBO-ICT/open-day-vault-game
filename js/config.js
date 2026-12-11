@@ -8,7 +8,7 @@ const CONFIG = {
   redAlertAt: 0.5,                 // level 3 turns red when this part of the time has passed (0.5 = halfway)
   criticalSeconds: 15,             // level 3 goes into critical mode for the last 15 seconds
   lastChanceSeconds: 8,            // level 3 goes wild for the last 8 seconds (or when 1 scan is left)
-  idleResetSeconds: 240,           // go back to the start screen when nobody types for this long
+  idleResetSeconds: 900,       // go back to the start screen when nobody types for this long
   resetWord: "hz-reset",           // staff: type this at any prompt to restart (F5 works too)
   sound: true,
 };
